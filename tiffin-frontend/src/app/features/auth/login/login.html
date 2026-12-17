@@ -1,0 +1,71 @@
+
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center login-background">
+  <div class="card shadow-lg border-0 login-card">
+    <div class="card-body p-4 p-md-5">
+
+      <div class="text-center mb-4">
+        <i class="bi bi-egg-fried restaurant-icon"></i>
+        <h2 class="fw-bold mt-3">Tiffin Service</h2>
+        <p class="text-muted">Fresh meals, delivered to your door</p>
+      </div>
+
+      <h4 class="fw-semibold mb-4">Welcome Back!</h4>
+
+      <form (ngSubmit)="onLogin()">
+
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input
+            type="email"
+            class="form-control form-control-lg"
+            placeholder="Enter your email"
+            [(ngModel)]="email"
+            name="email"
+            required>
+        </div>
+
+   
+<div class="mb-3">
+  <label class="form-label">Password</label>
+
+  <div class="input-group">
+    <input
+      [type]="showPassword ? 'text' : 'password'"
+      class="form-control form-control-lg"
+      placeholder="Enter your password"
+      [(ngModel)]="password"
+      name="password"
+      required>
+
+    <button
+      class="btn btn-outline-secondary"
+      type="button"
+      (click)="togglePasswordVisibility()">
+
+      <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+
+    </button>
+  </div>
+</div>
+
+
+        <div *ngIf="errorMessage" class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+          Login
+        </button>
+
+      </form>
+
+      <div class="text-center mt-4">
+        <span class="text-muted">Don't have an account?</span>
+        <a routerLink="/register" class="text-success fw-semibold ms-1">
+          Register
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>

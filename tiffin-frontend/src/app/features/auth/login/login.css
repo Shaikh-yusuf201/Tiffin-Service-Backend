@@ -1,0 +1,22 @@
+.login-background {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 18px;
+}
+
+.restaurant-icon {
+  font-size: 55px;
+  color: #198754;
+}
+
+.form-control {
+  border-radius: 10px;
+}
+
+.btn {
+  border-radius: 10px;
+}

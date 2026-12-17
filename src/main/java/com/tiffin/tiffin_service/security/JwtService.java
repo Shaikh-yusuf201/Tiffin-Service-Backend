@@ -31,12 +31,25 @@ public class JwtService {
     public String generateToken(UserDetails userDetails) {
 
         Date issuedAt = new Date();
+
         Date expiration = new Date(
                 issuedAt.getTime() + expirationMs
         );
 
+        String role = userDetails.getAuthorities()
+                .stream()
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalStateException("User role not found"))
+                .getAuthority();
+
+        if (role.startsWith("ROLE_")) {
+            role = role.substring(5);
+        }
+
         return Jwts.builder()
                 .subject(userDetails.getUsername())
+                .claim("role", role)
                 .issuedAt(issuedAt)
                 .expiration(expiration)
                 .signWith(signingKey)
