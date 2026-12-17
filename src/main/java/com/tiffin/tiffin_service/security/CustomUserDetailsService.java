@@ -1,5 +1,5 @@
-package com.tiffin.tiffin_service.security;
 
+package com.tiffin.tiffin_service.security;
 
 import com.tiffin.tiffin_service.customer.Customer;
 import com.tiffin.tiffin_service.customer.CustomerRepository;
@@ -22,10 +22,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String phone)
+    public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
-        Customer customer = customerRepository.findByPhone(phone)
+        Customer customer = customerRepository.findByEmail(email.trim())
                 .orElseThrow(() ->
                         new UsernameNotFoundException("Customer not found"));
 
@@ -36,7 +36,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
 
         return User.builder()
-                .username(customer.getPhone())
+                .username(customer.getEmail())
                 .password(customer.getPasswordHash())
                 .authorities(List.of(new SimpleGrantedAuthority(role)))
                 .disabled(!"ACTIVE".equalsIgnoreCase(customer.getStatus()))

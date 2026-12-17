@@ -1,0 +1,18 @@
+.nav-link {
+  border-radius: 8px;
+  padding: 12px 15px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.card {
+  border-radius: 12px;
+}
+
+h2 {
+  font-weight: 600;
+}

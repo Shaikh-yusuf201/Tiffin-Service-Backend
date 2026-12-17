@@ -31,7 +31,7 @@ public class AuthService {
         var authentication =
                 authenticationManager.authenticate(
                         new UsernamePasswordAuthenticationToken(
-                                request.phone().trim(),
+                                request.email().trim(),
                                 request.password()
                         )
                 );
