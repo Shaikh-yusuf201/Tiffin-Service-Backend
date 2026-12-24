@@ -14,6 +14,10 @@ export interface MenuItem {
   isActive: boolean;
 }
 
+export interface ImageUploadResponse {
+  imageUrl: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -26,4 +30,36 @@ export class MenuService {
   getMenuItems(): Observable<MenuItem[]> {
     return this.http.get<MenuItem[]>(this.menuUrl);
   }
+
+  addMenuItem(menuItem: Partial<MenuItem>): Observable<MenuItem> {
+  return this.http.post<MenuItem>(this.menuUrl, menuItem);
+}
+
+uploadImage(file: File): Observable<ImageUploadResponse> {
+
+  const formData = new FormData();
+  formData.append('file', file);
+
+  return this.http.post<ImageUploadResponse>(
+    `${this.menuUrl}/upload-image`,
+    formData
+  );
+}
+
+updateMenuItem(
+  id: number,
+  menuItem: Partial<MenuItem>
+): Observable<MenuItem> {
+
+  return this.http.put<MenuItem>(
+    `${this.menuUrl}/${id}`,
+    menuItem
+  );
+}
+
+
+deleteMenuItem(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.menuUrl}/${id}`);
+}
+
 }
