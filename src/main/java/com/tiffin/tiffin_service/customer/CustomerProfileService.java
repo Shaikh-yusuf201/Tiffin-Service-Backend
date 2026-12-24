@@ -2,6 +2,7 @@ package com.tiffin.tiffin_service.customer;
 
 
 import com.tiffin.tiffin_service.customer.dto.CustomerProfileResponse;
+import com.tiffin.tiffin_service.exception.ResourceNotFoundException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -17,9 +18,9 @@ public class CustomerProfileService {
     public CustomerProfileResponse getProfile(UserDetails userDetails) {
 
         Customer customer = customerRepository
-                .findByPhone(userDetails.getUsername())
+                .findByEmail(userDetails.getUsername())
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Customer not found"));
+                        new ResourceNotFoundException("Customer not found"));
 
         return new CustomerProfileResponse(
                 customer.getId(),

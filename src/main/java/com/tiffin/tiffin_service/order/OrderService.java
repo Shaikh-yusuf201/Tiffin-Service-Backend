@@ -1,5 +1,6 @@
 package com.tiffin.tiffin_service.order;
 
+import com.tiffin.tiffin_service.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class OrderService {
     public Order getOrderById(Long id) {
         return orderRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Order not found with ID: " + id)
+                        new ResourceNotFoundException("Order not found with ID: " + id)
                 );
     }
 }

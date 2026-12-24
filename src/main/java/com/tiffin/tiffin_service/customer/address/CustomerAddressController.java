@@ -103,9 +103,9 @@ public class CustomerAddressController {
     private Long getUserId(UserDetails userDetails) {
 
         Customer customer = customerRepository
-                .findByPhone(userDetails.getUsername())
+                .findByEmail(userDetails.getUsername())
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Customer not found"));
+                        new com.tiffin.tiffin_service.exception.ResourceNotFoundException("Customer not found"));
 
         return customer.getId();
     }

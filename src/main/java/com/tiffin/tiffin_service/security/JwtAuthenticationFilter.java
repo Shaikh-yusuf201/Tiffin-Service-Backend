@@ -46,13 +46,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String jwtToken = authHeader.substring(7);
 
         try {
-            final String phone = jwtService.extractUsername(jwtToken);
+            final String email = jwtService.extractUsername(jwtToken);
 
-            if (phone != null &&
+            if (email != null &&
                     SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 UserDetails userDetails =
-                        userDetailsService.loadUserByUsername(phone);
+                        userDetailsService.loadUserByUsername(email);
 
                 if (jwtService.isTokenValid(jwtToken, userDetails)) {
 

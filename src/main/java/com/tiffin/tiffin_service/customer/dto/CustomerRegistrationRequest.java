@@ -11,6 +11,7 @@ public record CustomerRegistrationRequest(
         @Size(max = 120, message = "Name cannot exceed 120 characters")
         String name,
 
+        @NotBlank(message = "Email is required")
         @Email(message = "Please enter a valid email")
         @Size(max = 150)
         String email,
