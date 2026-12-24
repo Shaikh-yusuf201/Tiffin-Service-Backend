@@ -27,39 +27,40 @@ export class MenuService {
 
   constructor(private http: HttpClient) {}
 
-  getMenuItems(): Observable<MenuItem[]> {
-    return this.http.get<MenuItem[]>(this.menuUrl);
+  getMenuItems(category?: string): Observable<MenuItem[]> {
+    const url = category ? `${this.menuUrl}?category=${encodeURIComponent(category)}` : this.menuUrl;
+    return this.http.get<MenuItem[]>(url);
+  }
+
+  getAdminMenuItems(): Observable<MenuItem[]> {
+    return this.http.get<MenuItem[]>(`${this.menuUrl}/admin`);
   }
 
   addMenuItem(menuItem: Partial<MenuItem>): Observable<MenuItem> {
-  return this.http.post<MenuItem>(this.menuUrl, menuItem);
-}
+    return this.http.post<MenuItem>(this.menuUrl, menuItem);
+  }
 
-uploadImage(file: File): Observable<ImageUploadResponse> {
+  uploadImage(file: File): Observable<ImageUploadResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
 
-  const formData = new FormData();
-  formData.append('file', file);
+    return this.http.post<ImageUploadResponse>(
+      `${this.menuUrl}/upload-image`,
+      formData
+    );
+  }
 
-  return this.http.post<ImageUploadResponse>(
-    `${this.menuUrl}/upload-image`,
-    formData
-  );
-}
+  updateMenuItem(
+    id: number,
+    menuItem: Partial<MenuItem>
+  ): Observable<MenuItem> {
+    return this.http.put<MenuItem>(
+      `${this.menuUrl}/${id}`,
+      menuItem
+    );
+  }
 
-updateMenuItem(
-  id: number,
-  menuItem: Partial<MenuItem>
-): Observable<MenuItem> {
-
-  return this.http.put<MenuItem>(
-    `${this.menuUrl}/${id}`,
-    menuItem
-  );
-}
-
-
-deleteMenuItem(id: number): Observable<void> {
-  return this.http.delete<void>(`${this.menuUrl}/${id}`);
-}
-
+  deleteMenuItem(id: number): Observable<{ message: string }> {
+    return this.http.delete<{ message: string }>(`${this.menuUrl}/${id}`);
+  }
 }

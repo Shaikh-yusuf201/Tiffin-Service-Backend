@@ -3,6 +3,7 @@ package com.tiffin.tiffin_service.customer;
 
 import com.tiffin.tiffin_service.customer.dto.CustomerRegistrationRequest;
 import com.tiffin.tiffin_service.customer.dto.CustomerResponse;
+import com.tiffin.tiffin_service.exception.ConflictException;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -27,18 +28,15 @@ public class CustomerService {
             CustomerRegistrationRequest request) {
 
         String phone = request.phone().trim();
-        String email = request.email() == null
-                || request.email().isBlank()
-                ? null
-                : request.email().trim().toLowerCase();
+        String email = request.email().trim().toLowerCase();
 
         if (customerRepository.existsByPhone(phone)) {
-            throw new IllegalArgumentException(
+            throw new ConflictException(
                     "Phone number is already registered");
         }
 
-        if (email != null && customerRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException(
+        if (customerRepository.existsByEmail(email)) {
+            throw new ConflictException(
                     "Email is already registered");
         }
 

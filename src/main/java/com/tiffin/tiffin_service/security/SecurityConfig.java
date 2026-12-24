@@ -58,8 +58,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
 
                         // Menu APIs
-                        .requestMatchers(HttpMethod.GET, "/api/menu").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/menu/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/menu/admin").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/menu", "/api/menu/*").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/menu", "/api/menu/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/menu/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/menu/**").hasRole("ADMIN")
 

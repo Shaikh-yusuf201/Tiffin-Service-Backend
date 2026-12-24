@@ -3,6 +3,7 @@ package com.tiffin.tiffin_service.customer.address;
 
 import com.tiffin.tiffin_service.customer.address.dto.AddressRequest;
 import com.tiffin.tiffin_service.customer.address.dto.AddressResponse;
+import com.tiffin.tiffin_service.exception.ResourceNotFoundException;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -69,7 +70,7 @@ public class CustomerAddressService {
         CustomerAddress address = addressRepository
                 .findByIdAndUserId(addressId, userId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new ResourceNotFoundException(
                                 "Address not found"));
 
         mapRequestToEntity(request, address);
@@ -89,7 +90,7 @@ public class CustomerAddressService {
         CustomerAddress address = addressRepository
                 .findByIdAndUserId(addressId, userId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new ResourceNotFoundException(
                                 "Address not found"));
 
         boolean wasDefault = Boolean.TRUE.equals(address.getIsDefault());
@@ -117,7 +118,7 @@ public class CustomerAddressService {
         CustomerAddress address = addressRepository
                 .findByIdAndUserId(addressId, userId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new ResourceNotFoundException(
                                 "Address not found"));
 
         resetDefaultAddress(userId);

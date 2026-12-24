@@ -52,36 +52,52 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) {
+      return false;
+    }
+
+    const payload = this.decodePayload(token);
+    if (!payload) {
+      this.logout();
+      return false;
+    }
+
+    if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) {
+      this.logout();
+      return false;
+    }
+
+    return true;
   }
 
   getRole(): string | null {
+    const token = this.getToken();
+    if (!token) {
+      return null;
+    }
 
-  const token = this.getToken();
-
-  if (!token) {
-    return null;
+    const payload = this.decodePayload(token);
+    return payload?.role || null;
   }
 
-  try {
-    const payload = token.split('.')[1];
+  private decodePayload(token: string): any | null {
+    try {
+      const parts = token.split('.');
+      if (parts.length !== 3) {
+        return null;
+      }
 
-    const decodedPayload = JSON.parse(
-      atob(
-        payload.replace(/-/g, '+').replace(/_/g, '/')
-      )
-    );
-
-    return decodedPayload.role || null;
-
-  } catch (error) {
-    console.error('Unable to decode JWT:', error);
-    return null;
+      return JSON.parse(
+        atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'))
+      );
+    } catch (error) {
+      console.error('Unable to decode JWT:', error);
+      return null;
+    }
   }
-}       
 
-isAdmin(): boolean {
-  return this.getRole() === 'ADMIN';
-}
-
+  isAdmin(): boolean {
+    return this.getRole() === 'ADMIN';
+  }
 }

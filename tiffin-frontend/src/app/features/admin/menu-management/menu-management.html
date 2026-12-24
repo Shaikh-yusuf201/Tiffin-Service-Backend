@@ -41,7 +41,7 @@
 
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Category</label>
-                    <select class="form-select" [(ngModel)]="newMenuItem.category" name="category   ">
+                    <select class="form-select" [(ngModel)]="newMenuItem.category" name="category">
                         <option value="">Select Category</option>
                         <option value="BREAKFAST">Breakfast</option>
                         <option value="LUNCH">Lunch</option>
@@ -53,23 +53,45 @@
 
             <div class="mb-3">
                 <label class="form-label">Select Menu Image</label>
-                <input type="file" class="form-control" accept="image/*" (change)="onImageSelected($event)">
+                <input type="file" class="form-control" accept="image/jpeg,image/png,image/webp" (change)="onImageSelected($event)">
+                <small class="text-muted">JPG, PNG, or WEBP (max 5 MB).</small>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-auto">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="isAvailable"
+                            [(ngModel)]="newMenuItem.isAvailable" name="isAvailable">
+                        <label class="form-check-label" for="isAvailable">Available</label>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="isActive"
+                            [(ngModel)]="newMenuItem.isActive" name="isActive">
+                        <label class="form-check-label" for="isActive">Active</label>
+                    </div>
+                </div>
             </div>
 
             <div class="d-flex gap-2">
-                <button type="button" class="btn btn-secondary" (click)="closeAddForm()">
+                <button type="button" class="btn btn-secondary" [disabled]="isSaving" (click)="closeAddForm()">
                     Cancel
                 </button>
 
-                <button type="button" class="btn btn-success" (click)="saveMenuItem()">
-
+                <button type="button" class="btn btn-success" [disabled]="isSaving" (click)="saveMenuItem()">
                     <i class="bi bi-check-circle me-2"></i>
-                    {{ isEditMode ? 'Update Menu Item' : 'Save Menu Item' }}
+                    {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Menu Item' : 'Save Menu Item') }}
                 </button>
             </div>
 
         </form>
 
+    </div>
+
+    <!-- Success -->
+    <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
     </div>
 
     <!-- Loading -->
@@ -84,14 +106,14 @@
     </div>
 
     <!-- Menu Items -->
-    <div class="row g-4" *ngIf="!isLoading && !errorMessage">
+    <div class="row g-4" *ngIf="!isLoading">
 
         <div class="col-md-6 col-lg-4" *ngFor="let item of menuItems">
 
             <div class="card shadow-sm border-0 h-100">
 
-                <img *ngIf="item.imageUrl" [src]="item.imageUrl" class="card-img-top menu-image" [alt]="item.name"
-                    (error)="item.imageUrl = ''">
+                <img *ngIf="item.imageUrl && !brokenImages.has(item.id)" [src]="item.imageUrl" class="card-img-top menu-image" [alt]="item.name"
+                    (error)="onImageError(item.id)">
 
                 <div class="card-body">
 
