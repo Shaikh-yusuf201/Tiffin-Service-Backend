@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
 import { roleGuard } from './core/guards/role-guard';
+import { CustomerMenuComponent } from './features/customer/dashboard/menu/Customer-Menu';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -45,6 +46,12 @@ export const routes: Routes = [
       import('./features/customer/dashboard/dashboard')
         .then(m => m.Dashboard)
   },
+  {
+  path: 'customer/menu',
+  component: CustomerMenuComponent,
+  canActivate: [authGuard, roleGuard],
+  data: { expectedRole: 'CUSTOMER' }
+},
 
   { path: '**', redirectTo: 'login' }
 ];
